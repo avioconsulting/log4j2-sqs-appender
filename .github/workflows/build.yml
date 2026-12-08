@@ -59,6 +59,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       contents: write
+      issues: write
     uses: avioconsulting/shared-workflows/.github/workflows/maven-release.yml@main
     secrets:
       MAVEN_PUBLISH_USERNAME: ${{ secrets.MAVEN_PUBLISH_USERNAME }}
