@@ -8,24 +8,25 @@ import software.amazon.awssdk.services.sqs.model.SendMessageRequest;
 import java.util.Collections;
 
 /**
- * DiscardMessage will modify the original message for a log trace indicating that message
+ * DiscardMessage will modify the original message for a log trace indicating
+ * that message
  * exceeded maxBiteSize parameter.
  */
 public class DiscardMessageProcessor implements LogEventProcessor {
 
-    /** Prefix of the replacement message, followed by the configured byte limit. */
-    public static final String DISCARD_MESSAGE = "Can't display log message. Message max size exceeded. max size:";
-    private static final Logger logger = StatusLogger.getLogger();
+  /** Prefix of the replacement message, followed by the configured byte limit. */
+  public static final String DISCARD_MESSAGE = "Can't display log message. Message max size exceeded. max size:";
+  private static final Logger logger = StatusLogger.getLogger();
 
-    @Override
-    public MessageRequestWrapper process(ProcessorAttributes processorAttributes) {
-        logger.debug("Sending DISCARD message.");
-        SendMessageRequest sendMessageRequest = SendMessageRequest.builder()
-                .messageBody(DISCARD_MESSAGE + processorAttributes.getMaxMessageSize())
-                .build();
-        MessageRequestWrapper messageRequestWrapper = new MessageRequestWrapper();
-        messageRequestWrapper.setSendMessageRequest(Collections.singletonList(sendMessageRequest));
-        return messageRequestWrapper;
-    }
+  @Override
+  public MessageRequestWrapper process(ProcessorAttributes processorAttributes) {
+    logger.debug("Sending DISCARD message.");
+    SendMessageRequest sendMessageRequest = SendMessageRequest.builder()
+        .messageBody(DISCARD_MESSAGE + processorAttributes.getMaxMessageSize())
+        .build();
+    MessageRequestWrapper messageRequestWrapper = new MessageRequestWrapper();
+    messageRequestWrapper.setSendMessageRequest(Collections.singletonList(sendMessageRequest));
+    return messageRequestWrapper;
+  }
 
 }

@@ -56,7 +56,7 @@ Use this dependency in your Java/Mule Applications
 
 ```xml
 <Appenders>
-    <SQS name="SQS" 
+    <SQS name="SQS"
          awsAccessKey="<aws access key>"
          awsRegion="<aws region>"
          awsSecretKey="<aws secret key>"
@@ -82,7 +82,7 @@ Add this custom appender to your Root logger in log4j2.xml.
 ```xml
 <Root level="INFO">
     <AppenderRef ref="SQS"/>
-</Root>      
+</Root>
 ```
 
 or
@@ -172,7 +172,7 @@ Optional Configurations
       its header, fits in `maxMessageBytes`. `maxMessageBytes` must be at least 132 in this mode. The SQS messages will need to be
       accumulated so the log message can be reconstructed.
       The message format looks like
-      this: `currentPart=1|totalParts=5|uuid=8744fe2c-cbea-4e49-8b81-0d7076899a48|message=[INFO] - Hello World!` 
+      this: `currentPart=1|totalParts=5|uuid=8744fe2c-cbea-4e49-8b81-0d7076899a48|message=[INFO] - Hello World!`
     * `EXTENDED` - In this case the message will be queued into SQS `queueName` queue with a reference id to `s3BucketName`
       bucket file, which at the end, will contain the actual message. The appender uses the
       [Amazon SQS Extended Client Library](https://github.com/awslabs/amazon-sqs-java-extended-client-lib).
@@ -197,7 +197,7 @@ Example with all possible configurations:
 
 ```xml
 <Appenders>
-    <SQS name="SQS" 
+    <SQS name="SQS"
          awsAccessKey="YOURACCESSKEY"
          awsRegion="YOURAWSREGION"
          awsSecretKey="YOURSECRETKEY"
