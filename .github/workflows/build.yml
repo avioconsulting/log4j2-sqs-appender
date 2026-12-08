@@ -43,10 +43,13 @@ jobs:
         with:
           name: build-artifacts
       - name: Test the shared build's JAR with Log4j ${{ matrix.log4j }}
+        env:
+          APP_VERSION: ${{ needs.Build.outputs.app-version }}
         run: |
           # Give javac the packaged classes to compile only the test sources.
+          appender_jar="log4j2-sqs-appender-${APP_VERSION}.jar"
           mkdir -p target/classes
-          (cd target/classes && jar xf ../log4j2-sqs-appender-*.jar)
+          (cd target/classes && jar xf "../${appender_jar}")
           ./mvnw -B -ntp -Dlog4j.version=${{ matrix.log4j }} -DfailIfNoTests=true \
             resources:testResources compiler:testCompile docker:start@docker-start \
             failsafe:integration-test docker:stop@docker-stop failsafe:verify
